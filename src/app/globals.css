@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --bg: #050816;
+  --bg-elevated: #0a0f24;
+  --surface: #0d1330;
+  --surface-border: rgba(248, 250, 252, 0.08);
+
+  --primary: #7c3aed;
+  --secondary: #3b82f6;
+  --accent: #06b6d4;
+  --success: #22c55e;
+  --text: #f8fafc;
+  --text-muted: #a3a9c2;
+
+  /* Project-specific accent (Timetable System brand) */
+  --forest: #1b4332;
+  --forest-bright: #2d6a4f;
+  --ochre: #c98a2c;
+  --sky: #4f9dda;
+
+  /* Extra project theme palette */
+  --amber: #92400e;
+  --amber-bright: #d97706;
+  --rose: #881337;
+  --rose-bright: #e11d48;
+  --teal: #134e4a;
+  --teal-bright: #0f766e;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-border: rgba(5, 8, 22, 0.08);
+  --text: #0b0d1a;
+  --text-muted: #55597a;
+}
+
+* {
+  border-color: var(--surface-border);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-border);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--primary), var(--secondary) 55%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-magnetic {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .cursor-glow,
+  .cursor-dot {
+    display: none;
+  }
+}
